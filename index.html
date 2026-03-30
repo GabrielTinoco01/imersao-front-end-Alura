@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- 📌 Tipo de documento: HTML5. Define qual versão do HTML você está usando -->
+<html lang="pt-br">
+<!-- 📌 lang="pt-br" define que o conteúdo está em português brasileiro (importante para SEO e acessibilidade) -->
+<head>
+    <!-- 📌 <head>: Contém metadados que não aparecem na página visível -->
+    <meta charset="UTF-8">
+    <!-- 📌 charset="UTF-8": Define a codificação de caracteres (permite usar acentos, emojis, etc) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 📌 viewport: Configura como a página se comporta em dispositivos móveis (responsividade) -->
+    <title>Netflix</title>
+    <!-- 📌 <title>: Aparece na aba do navegador e é importante para SEO -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 📌 <link> rel="stylesheet": Importa o arquivo CSS (estilos visuais) -->
+</head>
+<body>
+    <!-- 📌 <body>: Contém todo o conteúdo VISÍVEL da página -->
+    <main>
+        <!-- 📌 <main>: Define o conteúdo principal da página (importante semanticamente) -->
+        <section class="welcome-screen" id="welcomeScreen" aria-label="Tela de boas-vindas">
+            <div class="welcome-panel">
+                <span class="welcome-logo">NETFLIX</span>
+                <h1>Bem-vindo ao Netflix</h1>
+                <p class="welcome-copy">Clique em entrar para acessar a tela de login.</p>
+                <button id="welcomeEnterButton" class="welcome-button">Entrar</button>
+            </div>
+        </section>
+        <section class="login-screen hidden" id="loginScreen" aria-label="Tela de login">
+            <div class="login-panel">
+                <div class="login-brand">
+                    <span class="netflix-logo">NETFLIX</span>
+                    <span class="login-tag">Faça login para continuar</span>
+                    <span class="login-note">Use qualquer e-mail e senha fictícios para entrar.</span>
+                </div>
+                <form id="loginForm" class="login-form" action="#" method="post">
+                    <input type="email" name="email" placeholder="Email ou telefone" required>
+                    <input type="password" name="password" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+        </section>
+        <section class="profile-page hidden" id="profilePage">
+            <header>
+                <!-- 📌 <header>: Agrupa o cabeçalho (topo da página) -->
+                
+                <div class="logo-container">
+                    <span class="page-logo">NETFLIX</span>
+                </div>
+                
+                <h1>Quem está assistindo?</h1>
+                <!-- 📌 <h1>: Título com maior importância (deve haver apenas 1 por página para SEO) -->
+                
+                <p class="subtitle">Selecione um perfil para continuar</p>
+            </header>
+            <!-- 📌 <section class="profiles">: Agrupa todos os perfis em uma seção -->
+            <!-- class="profiles": Nome da classe CSS que estiliza esta seção -->
+            <!-- aria-label="Perfis disponíveis": Melhora acessibilidade descrecendo a seção para leitores de tela (pessoas cegas) -->
+            <section aria-label="Perfis disponíveis">
+                <ul class="profiles">
+                    <li class="profile">
+                        <a id="profile1Link" href="netflix-plataform-main/netflix-plataform-main/catalogo/catalogo.html" data-perfil-nome="Havel" data-perfil-imagem="../../../assets/havel.jfif">
+                            <figure>
+                                <img src="assets/havel.jfif" alt="havel">
+                                <figcaption>Havel</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+                    <li class="profile">
+                        <a id="profile2Link" href="netflix-plataform-main/netflix-plataform-main/catalogo/catalogo.html" data-perfil-nome="Solaire" data-perfil-imagem="../../../assets/solaire.jfif">
+                            <figure>
+                                <img src="assets/solaire.jfif" alt="solaire">
+                                <figcaption>Solaire</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+                    <li class="profile">
+                        <a id="profile3Link" href="netflix-plataform-main/netflix-plataform-main/catalogo/catalogo.html" data-perfil-nome="Link" data-perfil-imagem="../../../assets/link.jfif">
+                            <figure>
+                                <img src="assets/link.jfif" alt="link">
+                                <figcaption>Link</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+                    <li class="profile">
+                        <a id="profile4Link" href="netflix-plataform-main/netflix-plataform-main/catalogo/catalogo.html" data-perfil-nome="Leon" data-perfil-imagem="../../../assets/leon.jfif">
+                            <figure>
+                                <img src="assets/leon.jfif" alt="leon">
+                                <figcaption>Leon</figcaption>
+                            </figure>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </section>
+    </main>
+    <!-- 📌 Fim do</main>: Encerra o conteúdo principal -->
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar modo claro e escuro">Modo Claro</button>
+    <script>
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const profilePage = document.getElementById('profilePage');
+        const welcomeEnterButton = document.getElementById('welcomeEnterButton');
+        const loginForm = document.getElementById('loginForm');
+
+        function showPage(page) {
+            welcomeScreen.classList.toggle('hidden', page !== 'welcome');
+            loginScreen.classList.toggle('hidden', page !== 'login');
+            profilePage.classList.toggle('hidden', page !== 'profile');
+            profilePage.classList.toggle('active', page === 'profile');
+        }
+
+        function navigateTo(page, replace = false) {
+            if (replace) {
+                history.replaceState({ page }, '', '');
+            } else {
+                history.pushState({ page }, '', '');
+            }
+            showPage(page);
+        }
+
+        welcomeEnterButton.addEventListener('click', () => navigateTo('login'));
+
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            navigateTo('profile');
+        });
+
+        window.addEventListener('popstate', (event) => {
+            const page = event.state?.page || 'welcome';
+            showPage(page);
+        });
+
+        navigateTo('welcome', true);
+
+        function registerProfileLink(id) {
+            const link = document.getElementById(id);
+            if (!link) return;
+
+            link.addEventListener('click', () => {
+                const nome = link.dataset.perfilNome;
+                const imagem = link.dataset.perfilImagem;
+                if (nome) {
+                    localStorage.setItem('perfilAtivoNome', nome);
+                }
+                if (imagem) {
+                    localStorage.setItem('perfilAtivoImagem', imagem);
+                }
+            });
+        }
+
+        registerProfileLink('profile1Link');
+        registerProfileLink('profile2Link');
+        registerProfileLink('profile3Link');
+        registerProfileLink('profile4Link');
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeStorageKey = 'netflixTheme';
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            document.body.classList.toggle('light-mode', isLight);
+            document.body.classList.toggle('dark-mode', !isLight);
+            themeToggle.textContent = isLight ? 'Modo Escuro' : 'Modo Claro';
+            localStorage.setItem(themeStorageKey, theme);
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem(themeStorageKey);
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                applyTheme(savedTheme);
+                return;
+            }
+
+            const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            applyTheme(prefersLight ? 'light' : 'dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+            applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+        });
+
+        loadTheme();
+    </script>
+
+
+
+
+
+</body>
+</html>
